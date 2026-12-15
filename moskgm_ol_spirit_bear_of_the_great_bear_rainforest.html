@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moskgm'ol — Spirit Bear of the Great Bear Rainforest</title>
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Inter (Clean Geometric Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              950: '#0b100d',
+              900: '#121714', // Slate Charcoal
+              800: '#1B3022', // Deep Mossy Green
+              700: '#243F2D',
+              600: '#2E523A',
+            },
+            mist: {
+              50: '#F8FAFC', // Crisp Off-White
+              100: '#F1F5F9',
+              200: '#E2E8F0', // Soft Mist Gray
+              300: '#CBD5E1',
+              400: '#94A3B8',
+            },
+            amberbear: {
+              400: '#E0B15E',
+              500: '#D4A373',
+              600: '#B8864B',
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom Atmospheric Animations & Utilities */
+    :root {
+      --bg-charcoal: #121714;
+      --bg-moss: #1B3022;
+      --text-mist: #E2E8F0;
+      --text-spirit: #F8FAFC;
+      --accent-amber: #E0B15E;
+    }
+
+    body {
+      background-color: #121714;
+      color: #E2E8F0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Gentle Drifting Mist Layers */
+    @keyframes mistDriftSlow {
+      0% {
+        transform: translate3d(-4%, 0, 0) scale(1.04);
+      }
+      50% {
+        transform: translate3d(4%, -1.5%, 0) scale(1.08);
+      }
+      100% {
+        transform: translate3d(-4%, 0, 0) scale(1.04);
+      }
+    }
+
+    @keyframes mistDriftReverse {
+      0% {
+        transform: translate3d(3%, 1%, 0) scale(1.05);
+      }
+      50% {
+        transform: translate3d(-4%, -1%, 0) scale(1.02);
+      }
+      100% {
+        transform: translate3d(3%, 1%, 0) scale(1.05);
+      }
+    }
+
+    @keyframes spiritGlowPulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 18px rgba(248, 250, 252, 0.22));
+      }
+      50% {
+        filter: drop-shadow(0 0 32px rgba(248, 250, 252, 0.42));
+      }
+    }
+
+    @keyframes hotspotPing {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.85;
+      }
+      70% {
+        transform: scale(1.9);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1.9);
+        opacity: 0;
+      }
+    }
+
+    .mist-layer-1 {
+      animation: mistDriftSlow 24s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .mist-layer-2 {
+      animation: mistDriftReverse 32s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .spirit-bear-glow {
+      animation: spiritGlowPulse 6s ease-in-out infinite;
+    }
+
+    .hotspot-pulse {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: hotspotPing 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* Scroll-Triggered Reveal Transitions */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Range Slider for Underwater Camouflage Comparison */
+    input[type='range'].comparison-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: ew-resize;
+    }
+
+    input[type='range'].comparison-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: #F8FAFC;
+      border: 3px solid #1B3022;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+      cursor: ew-resize;
+    }
+
+    input[type='range'].comparison-slider::-moz-range-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: #F8FAFC;
+      border: 3px solid #1B3022;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+      cursor: ew-resize;
+    }
+
+    /* Subtle Rainforest Grain Overlay */
+    .rainforest-texture {
+      background-image: radial-gradient(rgba(226, 232, 240, 0.04) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-amberbear-400 selection:text-forest-900">
+  <!-- Sticky Atmospheric Navigation Bar -->
+  <header
+    id="main-navbar"
+    class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-forest-900/75 backdrop-blur-md border-b border-mist-200/10"
+  >
+    <nav
+      aria-label="Primary Navigation"
+      class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
+    >
+      <a
+        href="#hero"
+        class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400 rounded-lg px-2 py-1"
+      >
+        <span
+          class="w-8 h-8 rounded-full bg-mist-50/10 border border-mist-50/25 flex items-center justify-center text-mist-50 group-hover:bg-mist-50 group-hover:text-forest-900 transition-colors"
+          aria-hidden="true"
+        >
+          <!-- Minimalist Bear Track Icon -->
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <ellipse cx="12" cy="15.5" rx="5.5" ry="4.2" />
+            <circle cx="6.2" cy="10" r="1.7" />
+            <circle cx="9.8" cy="7.5" r="1.8" />
+            <circle cx="14.2" cy="7.5" r="1.8" />
+            <circle cx="17.8" cy="10" r="1.7" />
+          </svg>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-serif text-base sm:text-lg font-semibold tracking-wide text-mist-50 leading-none">
+            Moskgm'ol
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.2em] text-amberbear-400 font-medium mt-0.5">
+            Great Bear Rainforest
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <div class="hidden md:flex items-center gap-1 lg:gap-2">
+        <a
+          href="#genetics"
+          class="px-3 py-2 rounded-lg text-sm font-medium text-mist-200 hover:text-mist-50 hover:bg-forest-800/70 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+        >
+          MC1R Genetics
+        </a>
+        <a
+          href="#habitat"
+          class="px-3 py-2 rounded-lg text-sm font-medium text-mist-200 hover:text-mist-50 hover:bg-forest-800/70 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+        >
+          Coastal Range
+        </a>
+        <a
+          href="#foraging"
+          class="px-3 py-2 rounded-lg text-sm font-medium text-mist-200 hover:text-mist-50 hover:bg-forest-800/70 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+        >
+          Camouflage Advantage
+        </a>
+        <a
+          href="#conservation"
+          class="px-3 py-2 rounded-lg text-sm font-medium text-mist-200 hover:text-mist-50 hover:bg-forest-800/70 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+        >
+          Folklore & Protection
+        </a>
+      </div>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle navigation menu"
+        class="md:hidden p-2.5 rounded-xl text-mist-200 hover:text-mist-50 hover:bg-forest-800 border border-mist-200/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+      >
+        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div
+      id="mobile-menu"
+      class="hidden md:hidden bg-forest-900/95 backdrop-blur-xl border-b border-mist-200/15 px-4 pt-2 pb-5 space-y-1"
+    >
+      <a
+        href="#genetics"
+        class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-mist-200 hover:text-mist-50 hover:bg-forest-800"
+      >
+        01. Why Are They White? (Genetics)
+      </a>
+      <a
+        href="#habitat"
+        class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-mist-200 hover:text-mist-50 hover:bg-forest-800"
+      >
+        02. Habitat & Coastal Range Map
+      </a>
+      <a
+        href="#foraging"
+        class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-mist-200 hover:text-mist-50 hover:bg-forest-800"
+      >
+        03. White vs. Black Coat Advantage
+      </a>
+      <a
+        href="#conservation"
+        class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-mist-200 hover:text-mist-50 hover:bg-forest-800"
+      >
+        04. Indigenous Folklore & Conservation
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: HERO SECTION                                               -->
+    <!-- ===================================================================== -->
+    <section
+      id="hero"
+      class="relative min-h-screen flex flex-col justify-between pt-20 overflow-hidden bg-gradient-to-b from-forest-950 via-forest-800 to-forest-900"
+    >
+      <!-- Atmospheric Radial Moon/Mist Glow -->
+      <div
+        class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_32%,rgba(226,232,240,0.14)_0%,rgba(27,48,34,0.45)_48%,rgba(18,23,20,0.96)_100%)]"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Drifting CSS Fog Overlays -->
+      <div
+        class="pointer-events-none absolute inset-x-0 top-1/4 h-96 opacity-35 mist-layer-1"
+        style="
+          background: radial-gradient(circle at 30% 50%, rgba(248, 250, 252, 0.22), transparent 55%),
+            radial-gradient(circle at 75% 40%, rgba(226, 232, 240, 0.18), transparent 60%);
+          filter: blur(36px);
+        "
+        aria-hidden="true"
+      ></div>
+
+      <!-- Hero Editorial Typography & CTA -->
+      <div class="relative z-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 text-center">
+        <div
+          class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-forest-900/70 border border-mist-200/20 backdrop-blur-md mb-6"
+        >
+          <span class="w-2 h-2 rounded-full bg-amberbear-400 animate-pulse"></span>
+          <span class="text-xs sm:text-sm font-medium tracking-wider uppercase text-mist-200">
+            Ursus americanus kermodei • British Columbia Coast
+          </span>
+        </div>
+
+        <h1
+          class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-mist-50 leading-[1.08] drop-shadow-sm"
+        >
+          Moskgm'ol: The Ghost Bear
+          <span class="block italic font-normal text-mist-200 mt-1 sm:mt-2 text-3xl sm:text-5xl lg:text-6xl">
+            of the Great Bear Rainforest
+          </span>
+        </h1>
+
+        <p class="mt-6 max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-mist-200/90 leading-relaxed font-light">
+          Neither albino nor polar bear—a rare, cream-white morph of the North American black bear forged by
+          recessive coastal genetics, ancient cedar valleys, and millennia of Kitasoo/Xai'xais stewardship.
+        </p>
+
+        <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="#genetics"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-mist-50 text-forest-900 font-semibold text-base shadow-[0_0_35px_rgba(248,250,252,0.28)] hover:bg-amberbear-400 hover:text-forest-950 transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-amberbear-400/60"
+          >
+            <span>Begin the Journey</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </a>
+          <a
+            href="#habitat"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-forest-900/65 text-mist-50 border border-mist-200/25 hover:border-mist-50/60 hover:bg-forest-800/80 font-medium text-base backdrop-blur-md transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+          >
+            <span>Explore Princess Royal Island</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Layered Parallax SVG Landscape & Spirit Bear Silhouette -->
+      <div class="relative z-10 w-full mt-8 sm:mt-12 select-none pointer-events-none">
+        <svg
+          id="hero-scene-svg"
+          viewBox="0 0 1440 440"
+          class="w-full h-auto min-h-[260px] sm:min-h-[360px] object-cover block"
+          preserveAspectRatio="xMidYMax slice"
+          role="img"
+          aria-label="Illustration of a luminous white Spirit Bear standing beside a misty rainforest stream framed by coastal mountains and ancient evergreen silhouettes"
+        >
+          <defs>
+            <linearGradient id="mountainGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#243F2D" stop-opacity="0.75" />
+              <stop offset="100%" stop-color="#121714" stop-opacity="0.98" />
+            </linearGradient>
+            <linearGradient id="mistBandGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0" />
+              <stop offset="50%" stop-color="#E2E8F0" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="#121714" stop-opacity="0.95" />
+            </linearGradient>
+            <linearGradient id="bearCoatGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="65%" stop-color="#F8FAFC" />
+              <stop offset="100%" stop-color="#CBD5E1" />
+            </linearGradient>
+            <linearGradient id="streamGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#1B3022" stop-opacity="0.4" />
+              <stop offset="50%" stop-color="#94A3B8" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#121714" stop-opacity="0.9" />
+            </linearGradient>
+          </defs>
+
+          <!-- Layer 1: Distant Coastal Fjord Peaks (Parallax Slow) -->
+          <g id="parallax-mountains" class="transition-transform duration-150 ease-out">
+            <path
+              d="M0,250 L160,120 L340,215 L520,95 L740,210 L950,85 L1160,195 L1330,115 L1440,180 L1440,440 L0,440 Z"
+              fill="url(#mountainGrad)"
+            />
+          </g>
+
+          <!-- Layer 2: Midground Evergreen Ridge (Parallax Medium) -->
+          <g id="parallax-mid-trees" fill="#16261C" opacity="0.88">
+            <path
+              d="M0,440 L0,290 L35,235 L65,295 L105,210 L145,295 L180,225 L220,305 L265,245 L310,320 L1440,320 L1440,440 Z"
+            />
+            <path
+              d="M1080,320 L1130,230 L1175,305 L1225,205 L1275,300 L1320,220 L1365,295 L1405,235 L1440,285 L1440,440 L1080,440 Z"
+            />
+          </g>
+
+          <!-- Layer 3: Low Valley Fog Band -->
+          <rect x="0" y="210" width="1440" height="170" fill="url(#mistBandGrad)" />
+
+          <!-- Layer 4: Forest Floor & Salmon Stream -->
+          <path d="M0,350 Q420,325 760,355 T1440,340 L1440,440 L0,440 Z" fill="#121714" />
+          <path
+            d="M460,368 Q680,352 930,378 Q1120,396 1440,382 L1440,418 Q1060,425 810,398 Q580,376 460,368 Z"
+            fill="url(#streamGrad)"
+          />
+
+          <!-- Layer 5: Focal Spirit Bear (Moskgm'ol) Emerging from Mist -->
+          <g id="parallax-bear" transform="translate(615, 212)" class="spirit-bear-glow">
+            <!-- Ground Contact Shadow -->
+            <ellipse cx="115" cy="148" rx="95" ry="12" fill="#090D0B" opacity="0.75" />
+
+            <!-- Back Left & Right Legs -->
+            <path
+              d="M46,102 L42,143 C42,147 54,148 58,144 L66,112 Z"
+              fill="#CBD5E1"
+            />
+            <path
+              d="M148,104 L152,144 C152,148 164,148 167,143 L169,108 Z"
+              fill="#CBD5E1"
+            />
+
+            <!-- Main Torso, Shoulder Hump & Head Silhouette -->
+            <path
+              d="M28,84
+                 C22,64 36,42 64,37
+                 C84,33 104,26 126,28
+                 C144,30 158,40 172,46
+                 C186,42 199,43 210,50
+                 C221,56 228,63 227,69
+                 C226,75 215,79 203,81
+                 C194,89 183,96 174,104
+                 L171,146 C171,150 157,150 155,145 L146,112
+                 C122,116 94,116 74,112
+                 L68,146 C67,150 53,150 51,145 L44,105
+                 C33,99 30,92 28,84 Z"
+              fill="url(#bearCoatGrad)"
+            />
+
+            <!-- Distinct Rounded Bear Ears -->
+            <circle cx="177" cy="40" r="8.5" fill="#F8FAFC" />
+            <circle cx="177" cy="40" r="4.5" fill="#CBD5E1" />
+            <circle cx="192" cy="42" r="7.5" fill="#E2E8F0" />
+
+            <!-- Dark Pigmented Nose & Eye (Proving Not Albino!) -->
+            <ellipse cx="225" cy="64" rx="4.2" ry="3.2" fill="#121714" />
+            <circle cx="204" cy="55" r="2.6" fill="#121714" />
+            <circle cx="204.8" cy="54.2" r="0.8" fill="#FFFFFF" />
+
+            <!-- Subtle Fur Contour Shading -->
+            <path
+              d="M72,56 Q108,48 144,58"
+              fill="none"
+              stroke="#CBD5E1"
+              stroke-width="2"
+              stroke-linecap="round"
+              opacity="0.6"
+            />
+          </g>
+
+          <!-- Layer 6: Foreground Framing Old-Growth Conifers -->
+          <g fill="#0B100D">
+            <!-- Left Foreground Cedar/Hemlock -->
+            <polygon points="0,440 0,90 52,195 18,195 76,295 28,295 96,440" />
+            <polygon points="75,440 128,175 182,440" opacity="0.92" />
+            <!-- Right Foreground Cedar/Hemlock -->
+            <polygon points="1440,440 1440,75 1380,190 1418,190 1352,295 1404,295 1330,440" />
+            <polygon points="1260,440 1315,185 1370,440" opacity="0.92" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: INTERACTIVE GENETICS SIMULATOR ("WHY ARE THEY WHITE?")     -->
+    <!-- ===================================================================== -->
+    <section
+      id="genetics"
+      class="reveal-section relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-forest-900 rainforest-texture border-t border-mist-200/10"
+    >
+      <div class="max-w-6xl mx-auto">
+        <!-- Section Header -->
+        <div class="max-w-3xl">
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-amberbear-400">
+            01 • Evolutionary & Molecular Biology
+          </span>
+          <h2 class="mt-3 font-serif text-3xl sm:text-5xl font-bold text-mist-50 leading-tight">
+            Why Are Spirit Bears White?
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-mist-200/90 leading-relaxed">
+            Spirit bears are <strong class="text-mist-50 font-semibold">not albinos</strong>. They retain dark
+            brown eyes, black noses, and dark paw pads. Their creamy coat results from a single recessive
+            nucleotide substitution (<code class="px-1.5 py-0.5 rounded bg-forest-800 text-amberbear-400 text-sm">A298V</code>)
+            in the <strong class="text-mist-50 font-semibold">MC1R (melanocortin 1 receptor)</strong> gene—the exact
+            same gene responsible for red hair in humans. Both parents must pass on the recessive
+            <span class="font-mono text-amberbear-400">b</span> allele for a cub to express the white phenotype.
+          </p>
+        </div>
+
+        <!-- Interactive Punnett Square & Coat Outcome Predictor -->
+        <div
+          class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 bg-forest-800/45 border border-mist-200/15 rounded-3xl p-6 sm:p-8 lg:p-10 backdrop-blur-sm shadow-2xl"
+        >
+          <!-- Left Column: Parent Genotype Controls & Punnett Grid -->
+          <div class="lg:col-span-7 flex flex-col justify-between space-y-8">
+            <div>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-mist-50">
+                Interactive MC1R Punnett Square
+              </h3>
+              <p class="text-sm text-mist-300 mt-1">
+                Select genotypes for both parent bears to simulate cub inheritance probabilities.
+              </p>
+            </div>
+
+            <!-- Parent Selectors -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <!-- Parent 1 Selector -->
+              <div class="bg-forest-900/80 border border-mist-200/10 rounded-2xl p-4">
+                <span id="parent1-label" class="block text-xs uppercase tracking-wider text-mist-400 font-semibold mb-3">
+                  Parent 1 (Maternal)
+                </span>
+                <div role="group" aria-labelledby="parent1-label" class="grid grid-cols-3 gap-2">
+                  <button
+                    type="button"
+                    data-parent="1"
+                    data-genotype="BB"
+                    aria-pressed="false"
+                    class="genotype-btn py-2.5 px-2 rounded-xl text-center border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+                  >
+                    <span class="block font-mono text-base font-bold">BB</span>
+                    <span class="block text-[11px] opacity-80">Black</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-parent="1"
+                    data-genotype="Bb"
+                    aria-pressed="true"
+                    class="genotype-btn py-2.5 px-2 rounded-xl text-center border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+                  >
+                    <span class="block font-mono text-base font-bold">Bb</span>
+                    <span class="block text-[11px] opacity-80">Carrier</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-parent="1"
+                    data-genotype="bb"
+                    aria-pressed="false"
+                    class="genotype-btn py-2.5 px-2 rounded-xl text-center border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+                  >
+                    <span class="block font-mono text-base font-bold">bb</span>
+                    <span class="block text-[11px] opacity-80">Spirit</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Parent 2 Selector -->
+              <div class="bg-forest-900/80 border border-mist-200/10 rounded-2xl p-4">
+                <span id="parent2-label" class="block text-xs uppercase tracking-wider text-mist-400 font-semibold mb-3">
+                  Parent 2 (Paternal)
+                </span>
+                <div role="group" aria-labelledby="parent2-label" class="grid grid-cols-3 gap-2">
+                  <button
+                    type="button"
+                    data-parent="2"
+                    data-genotype="BB"
+                    aria-pressed="false"
+                    class="genotype-btn py-2.5 px-2 rounded-xl text-center border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+                  >
+                    <span class="block font-mono text-base font-bold">BB</span>
+                    <span class="block text-[11px] opacity-80">Black</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-parent="2"
+                    data-genotype="Bb"
+                    aria-pressed="true"
+                    class="genotype-btn py-2.5 px-2 rounded-xl text-center border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+                  >
+                    <span class="block font-mono text-base font-bold">Bb</span>
+                    <span class="block text-[11px] opacity-80">Carrier</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-parent="2"
+                    data-genotype="bb"
+                    aria-pressed="false"
+                    class="genotype-btn py-2.5 px-2 rounded-xl text-center border transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+                  >
+                    <span class="block font-mono text-base font-bold">bb</span>
+                    <span class="block text-[11px] opacity-80">Spirit</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2x2 Punnett Square Matrix -->
+            <div class="bg-forest-900/90 border border-mist-200/10 rounded-2xl p-4 sm:p-6">
+              <div class="grid grid-cols-3 gap-3 items-center max-w-md mx-auto">
+                <!-- Top-Left Corner Label -->
+                <div class="text-center text-xs uppercase tracking-wider text-mist-400 font-medium">
+                  Alleles
+                </div>
+                <!-- P1 Allele 1 Header -->
+                <div
+                  id="p1-allele-0"
+                  class="py-2 rounded-xl bg-forest-800/80 border border-mist-200/15 text-center font-mono text-lg font-bold text-amberbear-400"
+                >
+                  B
+                </div>
+                <!-- P1 Allele 2 Header -->
+                <div
+                  id="p1-allele-1"
+                  class="py-2 rounded-xl bg-forest-800/80 border border-mist-200/15 text-center font-mono text-lg font-bold text-amberbear-400"
+                >
+                  b
+                </div>
+
+                <!-- P2 Allele 1 Header -->
+                <div
+                  id="p2-allele-0"
+                  class="py-6 rounded-xl bg-forest-800/80 border border-mist-200/15 text-center font-mono text-lg font-bold text-amberbear-400"
+                >
+                  B
+                </div>
+                <!-- Offspring Cell 0,0 -->
+                <div
+                  id="punnett-cell-0"
+                  class="punnett-cell rounded-2xl p-3 sm:p-4 text-center border transition-all duration-300"
+                ></div>
+                <!-- Offspring Cell 0,1 -->
+                <div
+                  id="punnett-cell-1"
+                  class="punnett-cell rounded-2xl p-3 sm:p-4 text-center border transition-all duration-300"
+                ></div>
+
+                <!-- P2 Allele 2 Header -->
+                <div
+                  id="p2-allele-1"
+                  class="py-6 rounded-xl bg-forest-800/80 border border-mist-200/15 text-center font-mono text-lg font-bold text-amberbear-400"
+                >
+                  b
+                </div>
+                <!-- Offspring Cell 1,0 -->
+                <div
+                  id="punnett-cell-2"
+                  class="punnett-cell rounded-2xl p-3 sm:p-4 text-center border transition-all duration-300"
+                ></div>
+                <!-- Offspring Cell 1,1 -->
+                <div
+                  id="punnett-cell-3"
+                  class="punnett-cell rounded-2xl p-3 sm:p-4 text-center border transition-all duration-300"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Real-Time Cub Probability Breakdown & Visual Litter -->
+          <div
+            class="lg:col-span-5 bg-forest-900/90 border border-mist-200/15 rounded-2xl p-6 flex flex-col justify-between space-y-6"
+            aria-live="polite"
+          >
+            <div>
+              <span class="text-xs uppercase tracking-widest text-amberbear-400 font-semibold">
+                Predicted Litter Outcomes
+              </span>
+              <h4 id="pairing-summary-title" class="font-serif text-2xl font-semibold text-mist-50 mt-1">
+                Two Black Carriers (Bb × Bb)
+              </h4>
+              <p id="pairing-summary-desc" class="text-sm text-mist-300 mt-2 leading-relaxed">
+                Even when both parents have black fur, carrying a single hidden recessive allele gives each cub a 25%
+                chance of being born a white Spirit Bear.
+              </p>
+            </div>
+
+            <!-- Visual 4-Cub Litter Preview -->
+            <div class="bg-forest-800/50 rounded-2xl p-4 border border-mist-200/10">
+              <span class="block text-xs uppercase tracking-wider text-mist-400 mb-3">
+                Simulated 4-Cub Litter Ratio
+              </span>
+              <div id="cub-litter-visuals" class="grid grid-cols-4 gap-2.5"></div>
+            </div>
+
+            <!-- Probability Progress Bars -->
+            <div class="space-y-4">
+              <!-- White Spirit Bear (bb) -->
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1.5">
+                  <span class="text-mist-50 flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-mist-50 inline-block"></span>
+                    White Spirit Bear (<code class="font-mono text-xs">bb</code>)
+                  </span>
+                  <span id="prob-white-text" class="font-mono font-bold text-mist-50">25%</span>
+                </div>
+                <div class="w-full h-2.5 bg-forest-950 rounded-full overflow-hidden">
+                  <div
+                    id="prob-white-bar"
+                    class="h-full bg-mist-50 rounded-full transition-all duration-500"
+                    style="width: 25%"
+                  ></div>
+                </div>
+              </div>
+
+              <!-- Black Carrier (Bb) -->
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1.5">
+                  <span class="text-mist-200 flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-amberbear-400 inline-block"></span>
+                    Black Coat Carrier (<code class="font-mono text-xs">Bb</code>)
+                  </span>
+                  <span id="prob-carrier-text" class="font-mono font-bold text-amberbear-400">50%</span>
+                </div>
+                <div class="w-full h-2.5 bg-forest-950 rounded-full overflow-hidden">
+                  <div
+                    id="prob-carrier-bar"
+                    class="h-full bg-amberbear-400 rounded-full transition-all duration-500"
+                    style="width: 50%"
+                  ></div>
+                </div>
+              </div>
+
+              <!-- Black Non-Carrier (BB) -->
+              <div>
+                <div class="flex justify-between text-sm font-medium mb-1.5">
+                  <span class="text-mist-300 flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-forest-600 border border-mist-400/50 inline-block"></span>
+                    Black Non-Carrier (<code class="font-mono text-xs">BB</code>)
+                  </span>
+                  <span id="prob-black-text" class="font-mono font-bold text-mist-300">25%</span>
+                </div>
+                <div class="w-full h-2.5 bg-forest-950 rounded-full overflow-hidden">
+                  <div
+                    id="prob-black-bar"
+                    class="h-full bg-mist-400 rounded-full transition-all duration-500"
+                    style="width: 25%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 3: HABITAT & RANGE EXPLORER (COASTAL BC SVG MAP)              -->
+    <!-- ===================================================================== -->
+    <section
+      id="habitat"
+      class="reveal-section relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-forest-900 via-forest-800/40 to-forest-900 border-t border-mist-200/10"
+    >
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-3xl">
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-amberbear-400">
+            02 • Geography & Indigenous Stewardship
+          </span>
+          <h2 class="mt-3 font-serif text-3xl sm:text-5xl font-bold text-mist-50 leading-tight">
+            Sanctuary of Fjords & Ancient Cedars
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-mist-200/90 leading-relaxed">
+            While Kermode bears occur sporadically across north-central coastal British Columbia, geographic isolation
+            on coastal islands has concentrated the recessive <code class="font-mono text-amberbear-400">MC1R</code>
+            allele. Select a territory on the map to examine salmon runs, white-coat frequency, and First Nations
+            stewardship.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Interactive Coastal BC SVG Map -->
+          <div
+            class="lg:col-span-6 bg-forest-950/90 border border-mist-200/15 rounded-3xl p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden shadow-2xl"
+          >
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs uppercase tracking-widest text-mist-300 font-semibold">
+                Central Coast • British Columbia
+              </span>
+              <span class="text-xs text-amberbear-400 font-medium">
+                Click or Tab Hotspots
+              </span>
+            </div>
+
+            <div class="relative w-full rounded-2xl overflow-hidden bg-[#0E181B] border border-mist-200/10">
+              <svg
+                viewBox="0 0 500 540"
+                class="w-full h-auto block"
+                role="img"
+                aria-label="Interactive map of Coastal British Columbia showing Gribbell Island, Princess Royal Island, Klemtu, and Kitimat"
+              >
+                <defs>
+                  <pattern id="seaGrid" width="25" height="25" patternUnits="userSpaceOnUse">
+                    <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#1E3238" stroke-width="0.6" />
+                  </pattern>
+                  <radialGradient id="rangeAura" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#E0B15E" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#E0B15E" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+
+                <!-- Ocean Channels & Fjord Backdrop -->
+                <rect width="500" height="540" fill="#0D191E" />
+                <rect width="500" height="540" fill="url(#seaGrid)" />
+
+                <!-- Core Kermode Distribution Aura -->
+                <circle cx="240" cy="275" r="155" fill="url(#rangeAura)" />
+
+                <!-- BC Mainland Coast & Fjord Valleys -->
+                <path
+                  d="M270,0 L500,0 L500,540 L315,540 L295,485 L340,465 L325,425 L275,405 L305,365 L270,335 L335,295 L320,255 L265,245 L295,195 L370,135 L345,105 L285,155 L245,120 L275,65 Z"
+                  fill="#1B3022"
+                  stroke="#2E523A"
+                  stroke-width="1.5"
+                />
+
+                <!-- Douglas Channel & Kitimat Arm Water Label -->
+                <text
+                  x="315"
+                  y="148"
+                  fill="#64748B"
+                  font-size="9"
+                  font-family="Inter, sans-serif"
+                  letter-spacing="1.5"
+                  transform="rotate(-38 315 148)"
+                >
+                  DOUGLAS CHANNEL
+                </text>
+                <text
+                  x="95"
+                  y="395"
+                  fill="#64748B"
+                  font-size="10"
+                  font-family="Inter, sans-serif"
+                  letter-spacing="2"
+                >
+                  HECATE STRAIT
+                </text>
+
+                <!-- Pitt & Banks Islands (North-West Coastal Archipelago) -->
+                <path
+                  d="M110,95 L165,125 L195,190 L155,215 L100,150 Z"
+                  fill="#172A1E"
+                  stroke="#2E523A"
+                  stroke-width="1.2"
+                />
+                <path
+                  d="M55,165 L95,180 L125,250 L85,265 L45,205 Z"
+                  fill="#172A1E"
+                  stroke="#2E523A"
+                  stroke-width="1.2"
+                />
+
+                <!-- Gribbell Island (Highest White-Coat Concentration) -->
+                <path
+                  d="M208,168 L244,162 L256,198 L226,214 L198,194 Z"
+                  fill="#243F2D"
+                  stroke="#E0B15E"
+                  stroke-width="1.5"
+                />
+
+                <!-- Princess Royal Island (Largest Core Habitat) -->
+                <path
+                  d="M148,225 L212,222 L248,275 L236,348 L186,368 L146,320 L134,265 Z"
+                  fill="#243F2D"
+                  stroke="#E0B15E"
+                  stroke-width="1.5"
+                />
+
+                <!-- Swindle Island / Klemtu Territory -->
+                <path
+                  d="M214,376 L258,372 L268,412 L226,422 L206,398 Z"
+                  fill="#1F3828"
+                  stroke="#3B694B"
+                  stroke-width="1.3"
+                />
+
+                <!-- Compass Rose -->
+                <g transform="translate(62, 475)" opacity="0.7">
+                  <circle cx="0" cy="0" r="22" fill="none" stroke="#94A3B8" stroke-width="1" />
+                  <polygon points="0,-18 4,0 0,-4 -4,0" fill="#E0B15E" />
+                  <polygon points="0,18 4,0 0,4 -4,0" fill="#64748B" />
+                  <text x="0" y="-26" text-anchor="middle" fill="#E2E8F0" font-size="9" font-weight="600">N</text>
+                </g>
+
+                <!-- Interactive Hotspot 1: Gribbell Island -->
+                <g
+                  class="map-hotspot cursor-pointer focus:outline-none"
+                  data-region="gribbell"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Select Gribbell Island: Highest concentration of white Kermode bears"
+                >
+                  <circle cx="228" cy="188" r="14" fill="#E0B15E" class="hotspot-pulse" />
+                  <circle cx="228" cy="188" r="8" fill="#F8FAFC" stroke="#121714" stroke-width="2.5" />
+                  <text
+                    x="196"
+                    y="153"
+                    text-anchor="end"
+                    fill="#F8FAFC"
+                    font-size="11"
+                    font-weight="600"
+                    font-family="Inter, sans-serif"
+                  >
+                    Gribbell Island
+                  </text>
+                </g>
+
+                <!-- Interactive Hotspot 2: Princess Royal Island -->
+                <g
+                  class="map-hotspot cursor-pointer focus:outline-none"
+                  data-region="princess-royal"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Select Princess Royal Island: Core Spirit Bear Conservancy sanctuary"
+                >
+                  <circle cx="190" cy="292" r="15" fill="#E0B15E" class="hotspot-pulse" />
+                  <circle cx="190" cy="292" r="8.5" fill="#F8FAFC" stroke="#121714" stroke-width="2.5" />
+                  <text
+                    x="122"
+                    y="296"
+                    text-anchor="end"
+                    fill="#F8FAFC"
+                    font-size="11"
+                    font-weight="600"
+                    font-family="Inter, sans-serif"
+                  >
+                    Princess Royal Is.
+                  </text>
+                </g>
+
+                <!-- Interactive Hotspot 3: Klemtu (Kitasoo/Xai'xais Nation) -->
+                <g
+                  class="map-hotspot cursor-pointer focus:outline-none"
+                  data-region="klemtu"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Select Klemtu and Kitasoo/Xai'xais Territory"
+                >
+                  <circle cx="242" cy="396" r="14" fill="#E0B15E" class="hotspot-pulse" />
+                  <circle cx="242" cy="396" r="8" fill="#F8FAFC" stroke="#121714" stroke-width="2.5" />
+                  <text
+                    x="276"
+                    y="400"
+                    text-anchor="start"
+                    fill="#F8FAFC"
+                    font-size="11"
+                    font-weight="600"
+                    font-family="Inter, sans-serif"
+                  >
+                    Klemtu (Kitasoo/Xai'xais)
+                  </text>
+                </g>
+
+                <!-- Interactive Hotspot 4: Kitimat & Douglas Channel -->
+                <g
+                  class="map-hotspot cursor-pointer focus:outline-none"
+                  data-region="kitimat"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Select Kitimat and Douglas Channel: Northern fjord corridor"
+                >
+                  <circle cx="358" cy="118" r="14" fill="#E0B15E" class="hotspot-pulse" />
+                  <circle cx="358" cy="118" r="8" fill="#F8FAFC" stroke="#121714" stroke-width="2.5" />
+                  <text
+                    x="373"
+                    y="112"
+                    text-anchor="start"
+                    fill="#F8FAFC"
+                    font-size="11"
+                    font-weight="600"
+                    font-family="Inter, sans-serif"
+                  >
+                    Kitimat & Fjord Valleys
+                  </text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Quick Region Pill Switcher for Easy Mobile Tapping -->
+            <div class="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Coastal Territory Quick Selector">
+              <button
+                type="button"
+                data-region-tab="princess-royal"
+                class="region-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+              >
+                Princess Royal Is.
+              </button>
+              <button
+                type="button"
+                data-region-tab="gribbell"
+                class="region-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+              >
+                Gribbell Island
+              </button>
+              <button
+                type="button"
+                data-region-tab="klemtu"
+                class="region-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+              >
+                Klemtu Territory
+              </button>
+              <button
+                type="button"
+                data-region-tab="kitimat"
+                class="region-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+              >
+                Kitimat & Fjords
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Regional Ecological & Stewardship Dossier -->
+          <div
+            id="region-dossier"
+            aria-live="polite"
+            class="lg:col-span-6 bg-forest-800/45 border border-mist-200/15 rounded-3xl p-6 sm:p-8 lg:p-10 flex flex-col justify-between shadow-2xl"
+          >
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span
+                  id="region-badge"
+                  class="px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-amberbear-400/15 text-amberbear-400 border border-amberbear-400/30"
+                >
+                  Core Protected Conservancy
+                </span>
+                <span id="region-coords" class="font-mono text-xs text-mist-400">
+                  52.9167° N, 128.8333° W
+                </span>
+              </div>
+
+              <h3 id="region-title" class="mt-4 font-serif text-3xl sm:text-4xl font-bold text-mist-50">
+                Princess Royal Island
+              </h3>
+              <p id="region-nation" class="mt-1 text-sm font-medium text-amberbear-400">
+                Traditional Territory of the Kitasoo/Xai'xais & Gitga'at Nations
+              </p>
+
+              <p id="region-description" class="mt-5 text-base text-mist-200 leading-relaxed">
+                Spanning 2,251 square kilometers of ancient western redcedar, Sitka spruce, and steep granite
+                watersheds, Princess Royal Island holds the largest protected population of Kermode bears on Earth,
+                anchored by the Spirit Bear Conservancy.
+              </p>
+
+              <!-- Key Metrics Grid -->
+              <div class="mt-7 grid grid-cols-2 gap-4">
+                <div class="bg-forest-900/80 border border-mist-200/10 rounded-2xl p-4">
+                  <span class="block text-xs uppercase tracking-wider text-mist-400">White Coat Frequency</span>
+                  <span id="region-density" class="mt-1 block font-serif text-2xl sm:text-3xl font-bold text-mist-50">
+                    ~10% – 12%
+                  </span>
+                  <span id="region-density-note" class="text-xs text-mist-300 mt-1 block">
+                    Of local black bear population
+                  </span>
+                </div>
+
+                <div class="bg-forest-900/80 border border-mist-200/10 rounded-2xl p-4">
+                  <span class="block text-xs uppercase tracking-wider text-mist-400">Primary Salmon Runs</span>
+                  <span id="region-salmon" class="mt-1 block font-serif text-lg sm:text-xl font-bold text-amberbear-400">
+                    Pink, Chum & Coho
+                  </span>
+                  <span id="region-salmon-season" class="text-xs text-mist-300 mt-1 block">
+                    Peak spawning: Aug – Nov
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Indigenous Stewardship Note -->
+            <div class="mt-7 bg-forest-900/90 border-l-4 border-amberbear-400 rounded-r-2xl p-5">
+              <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amberbear-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
+                  />
+                </svg>
+                <span>Indigenous Stewardship & Watchmen</span>
+              </div>
+              <p id="region-stewardship" class="mt-2 text-sm text-mist-200 leading-relaxed">
+                Kitasoo/Xai'xais Guardian Watchmen monitor spawning estuaries along Riordon and Canoona Creeks,
+                enforcing strict bear-viewing protocols and gathering non-invasive hair-snag DNA samples.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 4: WHITE VS. BLACK COAT ADVANTAGE (SALMON-EYE PERSPECTIVE)    -->
+    <!-- ===================================================================== -->
+    <section
+      id="foraging"
+      class="reveal-section relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-forest-900 rainforest-texture border-t border-mist-200/10"
+    >
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-3xl">
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-amberbear-400">
+            03 • Behavioral Ecology & Sky Camouflage
+          </span>
+          <h2 class="mt-3 font-serif text-3xl sm:text-5xl font-bold text-mist-50 leading-tight">
+            The White Coat Hunting Advantage
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-mist-200/90 leading-relaxed">
+            Why hasn't natural selection eliminated a bright white coat inside a dark green rainforest? Field
+            experiments by biologist <strong class="text-mist-50 font-semibold">Dr. Thomas Reimchen</strong> revealed
+            that white Kermode bears are <strong class="text-amberbear-400 font-semibold">~30% more effective</strong>
+            at catching salmon during bright daylight hours. Looking upward through Snell's window against overcast
+            coastal skies, salmon detect a dark bear's silhouette far earlier than a white bear's.
+          </p>
+        </div>
+
+        <!-- Interactive Underwater Perspective Split-Screen Comparator -->
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Interactive Split Canvas (7 Cols) -->
+          <div class="lg:col-span-7">
+            <div
+              class="relative w-full h-[340px] sm:h-[420px] rounded-3xl overflow-hidden border border-mist-200/20 shadow-2xl select-none"
+            >
+              <!-- BASE LAYER (RIGHT SIDE): BLACK-COATED BEAR (HIGH CONTRAST AGAINST BRIGHT SKY) -->
+              <div class="absolute inset-0 bg-gradient-to-b from-[#7C96A8] via-[#2B4A52] to-[#0D2126]">
+                <svg
+                  viewBox="0 0 700 420"
+                  class="w-full h-full object-cover"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                >
+                  <!-- Bright Overcast Sky Refraction Through Stream Surface -->
+                  <ellipse cx="350" cy="75" rx="340" ry="95" fill="#CBD5E1" opacity="0.72" />
+                  <path d="M0,125 Q175,112 350,128 T700,122" fill="none" stroke="#F8FAFC" stroke-width="2" opacity="0.45" />
+
+                  <!-- Black Bear Silhouette Looking Down Into Stream (Starkly Visible!) -->
+                  <g transform="translate(275, 42)">
+                    <ellipse cx="75" cy="68" rx="68" ry="44" fill="#0B0E0D" />
+                    <circle cx="34" cy="36" r="13" fill="#0B0E0D" />
+                    <circle cx="116" cy="36" r="13" fill="#0B0E0D" />
+                    <ellipse cx="75" cy="96" rx="28" ry="20" fill="#181D1B" />
+                    <!-- Alert Detection Ring -->
+                    <circle
+                      cx="75"
+                      cy="68"
+                      r="86"
+                      fill="none"
+                      stroke="#EF4444"
+                      stroke-width="2.5"
+                      stroke-dasharray="7 5"
+                    />
+                  </g>
+
+                  <!-- Startled Salmon Darting Away -->
+                  <g transform="translate(150, 290) rotate(-18)" fill="#94A3B8">
+                    <path d="M0,12 Q28,-4 58,12 Q28,28 0,12 Z" />
+                    <polygon points="56,12 72,2 68,12 72,22" />
+                  </g>
+                  <g transform="translate(470, 310) rotate(22)" fill="#94A3B8">
+                    <path d="M0,12 Q28,-4 58,12 Q28,28 0,12 Z" />
+                    <polygon points="56,12 72,2 68,12 72,22" />
+                  </g>
+
+                  <!-- Label Tag Top Right -->
+                  <g transform="translate(465, 22)">
+                    <rect width="212" height="34" rx="17" fill="#121714" fill-opacity="0.85" />
+                    <text x="106" y="21" text-anchor="middle" fill="#FCA5A5" font-size="11.5" font-weight="600">
+                      BLACK BEAR: HIGH CONTRAST
+                    </text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- CLIPPED OVERLAY LAYER (LEFT SIDE): WHITE SPIRIT BEAR (CAMOUFLAGED AGAINST SKY) -->
+              <div
+                id="camouflage-overlay"
+                class="absolute inset-0 bg-gradient-to-b from-[#94AEBF] via-[#2B4A52] to-[#0D2126]"
+                style="clip-path: inset(0 50% 0 0)"
+              >
+                <svg
+                  viewBox="0 0 700 420"
+                  class="w-full h-full object-cover"
+                  preserveAspectRatio="xMidYMid slice"
+                  aria-hidden="true"
+                >
+                  <!-- Bright Overcast Sky Refraction Through Stream Surface -->
+                  <ellipse cx="350" cy="75" rx="340" ry="95" fill="#E2E8F0" opacity="0.85" />
+                  <path d="M0,125 Q175,112 350,128 T700,122" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.65" />
+
+                  <!-- White Spirit Bear Silhouette Blending Into Overcast Sky -->
+                  <g transform="translate(275, 42)" opacity="0.52">
+                    <ellipse cx="75" cy="68" rx="68" ry="44" fill="#F8FAFC" />
+                    <circle cx="34" cy="36" r="13" fill="#F8FAFC" />
+                    <circle cx="116" cy="36" r="13" fill="#F8FAFC" />
+                    <ellipse cx="75" cy="96" rx="28" ry="20" fill="#E2E8F0" />
+                  </g>
+
+                  <!-- Calm Salmon Swimming Unaware Directly Beneath -->
+                  <g transform="translate(260, 275)" fill="#CBD5E1">
+                    <path d="M0,12 Q28,-4 58,12 Q28,28 0,12 Z" />
+                    <polygon points="56,12 72,2 68,12 72,22" />
+                  </g>
+                  <g transform="translate(365, 305)" fill="#CBD5E1">
+                    <path d="M0,12 Q28,-4 58,12 Q28,28 0,12 Z" />
+                    <polygon points="56,12 72,2 68,12 72,22" />
+                  </g>
+
+                  <!-- Label Tag Top Left -->
+                  <g transform="translate(22, 22)">
+                    <rect width="218" height="34" rx="17" fill="#121714" fill-opacity="0.85" />
+                    <text x="109" y="21" text-anchor="middle" fill="#F8FAFC" font-size="11.5" font-weight="600">
+                      SPIRIT BEAR: SKY-CAMOUFLAGED
+                    </text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Vertical Divider Line & Drag Handle -->
+              <div
+                id="camouflage-divider"
+                class="pointer-events-none absolute inset-y-0 w-0.5 bg-mist-50 shadow-[0_0_15px_rgba(255,255,255,0.85)]"
+                style="left: 50%"
+              >
+                <div
+                  class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-mist-50 text-forest-900 border-2 border-forest-800 shadow-xl flex items-center justify-center"
+                >
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 9l-3 3 3 3m8-6l3 3-3 3" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Accessible Range Input Overlaid for Mouse, Touch, & Keyboard Control -->
+              <label for="camouflage-range" class="sr-only">
+                Compare underwater visibility of White Spirit Bear versus Black Bear
+              </label>
+              <input
+                id="camouflage-range"
+                type="range"
+                min="5"
+                max="95"
+                value="50"
+                class="comparison-slider absolute inset-0 w-full h-full opacity-0 z-20"
+              />
+
+              <!-- Underwater Perspective Caption Bar -->
+              <div
+                class="pointer-events-none absolute bottom-3 inset-x-3 bg-forest-950/80 backdrop-blur-md border border-mist-200/15 rounded-2xl px-4 py-2.5 flex items-center justify-between text-xs text-mist-200"
+              >
+                <span>Salmon's Underwater View Looking Upward</span>
+                <span class="text-amberbear-400 font-medium hidden sm:inline">Drag slider or use arrow keys</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Hunting Efficiency Data & Forest Nutrient Cycle (5 Cols) -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-forest-800/45 border border-mist-200/15 rounded-3xl p-6 sm:p-8 shadow-xl">
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <h3 class="font-serif text-xl sm:text-2xl font-semibold text-mist-50">
+                  Salmon Capture Efficiency
+                </h3>
+                <!-- Lighting Condition Toggle -->
+                <div
+                  role="group"
+                  aria-label="Foraging Lighting Condition"
+                  class="inline-flex rounded-xl bg-forest-950 p-1 border border-mist-200/15"
+                >
+                  <button
+                    type="button"
+                    data-light="day"
+                    aria-pressed="true"
+                    class="light-toggle-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+                  >
+                    Daylight
+                  </button>
+                  <button
+                    type="button"
+                    data-light="twilight"
+                    aria-pressed="false"
+                    class="light-toggle-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+                  >
+                    Twilight
+                  </button>
+                </div>
+              </div>
+
+              <!-- Metric Bars -->
+              <div class="space-y-5" aria-live="polite">
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1.5">
+                    <span class="text-mist-50">White Spirit Bear (Kermode)</span>
+                    <span id="white-capture-rate" class="font-mono font-bold text-amberbear-400">
+                      +31% Capture Advantage
+                    </span>
+                  </div>
+                  <div class="w-full h-3 bg-forest-950 rounded-full overflow-hidden">
+                    <div
+                      id="white-capture-bar"
+                      class="h-full bg-mist-50 rounded-full transition-all duration-500"
+                      style="width: 82%"
+                    ></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-sm font-medium mb-1.5">
+                    <span class="text-mist-300">Black-Coated Black Bear</span>
+                    <span id="black-capture-rate" class="font-mono font-bold text-mist-300">
+                      Baseline Success
+                    </span>
+                  </div>
+                  <div class="w-full h-3 bg-forest-950 rounded-full overflow-hidden">
+                    <div
+                      id="black-capture-bar"
+                      class="h-full bg-mist-400/70 rounded-full transition-all duration-500"
+                      style="width: 58%"
+                    ></div>
+                  </div>
+                </div>
+
+                <p id="foraging-insight-text" class="text-sm text-mist-200/90 leading-relaxed pt-2 border-t border-mist-200/10">
+                  Under overcast coastal skies, white fur minimizes silhouette contrast against bright surface light,
+                  allowing Kermode bears to strike closer before triggering a salmon's flight reflex.
+                </p>
+              </div>
+            </div>
+
+            <!-- Salmon-Forest Nutrient Pump Callout -->
+            <div class="bg-forest-800/35 border border-mist-200/15 rounded-3xl p-6">
+              <h4 class="font-serif text-lg font-semibold text-amberbear-400">
+                Architects of the Old-Growth Canopy
+              </h4>
+              <p class="mt-2 text-sm text-mist-200/90 leading-relaxed">
+                Each bear carries hundreds of salmon carcasses up to 100 meters into the forest to eat in safety.
+                Decomposing salmon infuse the soil with marine-derived <strong class="text-mist-50">Nitrogen-15</strong>
+                and phosphorus—accounting for up to <strong class="text-mist-50">80% of the nitrogen</strong> found in
+                ancient streamside Sitka spruce trees.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 5: CONSERVATION STATUS & CULTURAL SIGNIFICANCE                -->
+    <!-- ===================================================================== -->
+    <section
+      id="conservation"
+      class="reveal-section relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-forest-900 via-forest-800/35 to-forest-950 border-t border-mist-200/10"
+    >
+      <div class="max-w-6xl mx-auto">
+        <div class="max-w-3xl">
+          <span class="text-xs font-semibold uppercase tracking-[0.22em] text-amberbear-400">
+            04 • Sacred Heritage & Modern Protection
+          </span>
+          <h2 class="mt-3 font-serif text-3xl sm:text-5xl font-bold text-mist-50 leading-tight">
+            Folklore, Threats & Conservation Wins
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-mist-200/90 leading-relaxed">
+            For thousands of years, Coastal First Nations guarded the secret of the Spirit Bear from outside fur
+            traders. Explore the cultural origin of <em>Moskgm'ol</em>, the modern industrial pressures facing its
+            rainforest home, and the landmark Indigenous-led victories securing its future.
+          </p>
+        </div>
+
+        <!-- Accessible Tab Bar -->
+        <div
+          role="tablist"
+          aria-label="Conservation and Cultural Significance Pillars"
+          class="mt-10 flex flex-wrap gap-3 border-b border-mist-200/15 pb-5"
+        >
+          <button
+            id="tab-folklore"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-folklore"
+            class="pillar-tab-btn px-5 py-3 rounded-2xl text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+          >
+            1. Indigenous Folklore & Sacred Law
+          </button>
+          <button
+            id="tab-threats"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-threats"
+            class="pillar-tab-btn px-5 py-3 rounded-2xl text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+          >
+            2. Modern Ecological Threats
+          </button>
+          <button
+            id="tab-wins"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-wins"
+            class="pillar-tab-btn px-5 py-3 rounded-2xl text-sm font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+          >
+            3. Conservation Wins & Timeline
+          </button>
+        </div>
+
+        <!-- Tab Panel 1: Indigenous Folklore & Sacred Law -->
+        <div
+          id="panel-folklore"
+          role="tabpanel"
+          aria-labelledby="tab-folklore"
+          class="pillar-panel mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8"
+        >
+          <div class="lg:col-span-7 bg-forest-800/45 border border-mist-200/15 rounded-3xl p-6 sm:p-8 lg:p-10">
+            <span class="text-xs uppercase tracking-widest text-amberbear-400 font-semibold">
+              Kitasoo/Xai'xais & Gitga'at Oral Tradition
+            </span>
+            <h3 class="mt-2 font-serif text-2xl sm:text-3xl font-bold text-mist-50">
+              Raven's Reminder of the Ice Age
+            </h3>
+            <p class="mt-4 text-base text-mist-200 leading-relaxed">
+              According to the oral histories of the Kitasoo/Xai'xais and Gitga'at Nations, Raven—the creator who
+              brought light and order to the coast—transformed the world from snow and glaciers into lush emerald
+              rainforest. To ensure the people would always remember the purity of the ice age and live in peace,
+              Raven decreed that <strong class="text-mist-50">one in every ten black bears</strong> would be born white:
+              <em>Moskgm'ol</em>.
+            </p>
+            <p class="mt-4 text-base text-mist-200 leading-relaxed">
+              Under traditional Indigenous law, Spirit Bears were never hunted, nor were they spoken of to European
+              fur traders during the 19th-century coastal trade—protecting the lineage until Western science first
+              catalogued <em>Ursus americanus kermodei</em> in 1905.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col justify-between gap-5">
+            <div class="bg-forest-900/90 border border-mist-200/15 rounded-3xl p-6">
+              <h4 class="font-serif text-xl font-semibold text-amberbear-400">
+                Cultural Protocols Today
+              </h4>
+              <ul class="mt-4 space-y-3 text-sm text-mist-200">
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-amberbear-400 mt-1.5 shrink-0"></span>
+                  <span>
+                    <strong class="text-mist-50">Community-Led Ecotourism:</strong> Bear viewing in Klemtu and
+                    Hartley Bay is guided by First Nations stewards who limit group sizes and prohibit flash
+                    photography.
+                  </span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-amberbear-400 mt-1.5 shrink-0"></span>
+                  <span>
+                    <strong class="text-mist-50">Intergenerational Knowledge:</strong> Elders and youth collaborate
+                    through the Supporting Emerging Aboriginal Stewards (SEAS) program to monitor salmon estuaries.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <blockquote
+              class="bg-forest-800/60 border-l-4 border-mist-50 rounded-r-3xl p-6 italic font-serif text-lg text-mist-50"
+            >
+              “To see Moskgm'ol is a blessing that reminds us the forest, the salmon, and our people share one breath.”
+              <footer class="mt-2 not-italic font-sans text-xs uppercase tracking-wider text-amberbear-400">
+                — Coastal First Nations Stewardship Principle
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- Tab Panel 2: Modern Ecological Threats -->
+        <div
+          id="panel-threats"
+          role="tabpanel"
+          aria-labelledby="tab-threats"
+          class="pillar-panel hidden mt-8 grid grid-cols-1 md:grid-cols-3 gap-6"
+        >
+          <article class="bg-forest-800/45 border border-mist-200/15 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-red-500/15 text-red-300 border border-red-400/25">
+                Habitat Fragmentation
+              </span>
+              <h3 class="mt-4 font-serif text-2xl font-bold text-mist-50">
+                Old-Growth Logging
+              </h3>
+              <p class="mt-3 text-sm text-mist-200 leading-relaxed">
+                Kermode bears rely on monumental western redcedars and yellow cedars—trees often 500 to 1,000 years
+                old—whose hollowed trunks and root cavities provide dry winter dens insulated against torrential
+                coastal rain. Clear-cutting valley bottoms eliminates irreplaceable denning architecture.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-mist-200/10 text-xs text-mist-400">
+              Critical Vulnerability: Winter denning & spring sedge meadows
+            </div>
+          </article>
+
+          <article class="bg-forest-800/45 border border-mist-200/15 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-400/25">
+                Marine & Industrial Risk
+              </span>
+              <h3 class="mt-4 font-serif text-2xl font-bold text-mist-50">
+                Tanker Corridors & Pipelines
+              </h3>
+              <p class="mt-3 text-sm text-mist-200 leading-relaxed">
+                Heavy industrial shipping and proposed bitumen or LNG pipelines bisecting Douglas Channel and Wright
+                Sound threaten narrow fjord ecosystems. A single diluted bitumen spill along intertidal kelp beds and
+                estuaries would devastate both foraging bears and returning salmon runs.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-mist-200/10 text-xs text-mist-400">
+              Critical Vulnerability: Intertidal crab & herring-roe foraging
+            </div>
+          </article>
+
+          <article class="bg-forest-800/45 border border-mist-200/15 rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-400/25">
+                Trophic Disruption
+              </span>
+              <h3 class="mt-4 font-serif text-2xl font-bold text-mist-50">
+                Salmon Run Depletion
+              </h3>
+              <p class="mt-3 text-sm text-mist-200 leading-relaxed">
+                Warming Pacific waters, glacial stream low-flows, and open-net salmon farms have weakened wild Pink,
+                Chum, and Coho returns. Because Spirit Bears require massive autumn fat reserves before entering 5-month
+                hibernation, declining salmon runs directly reduce cub survival.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-mist-200/10 text-xs text-mist-400">
+              Critical Vulnerability: Autumn hyperphagia & cub birth rates
+            </div>
+          </article>
+        </div>
+
+        <!-- Tab Panel 3: Conservation Wins & Interactive Timeline -->
+        <div
+          id="panel-wins"
+          role="tabpanel"
+          aria-labelledby="tab-wins"
+          class="pillar-panel hidden mt-8 bg-forest-800/45 border border-mist-200/15 rounded-3xl p-6 sm:p-8 lg:p-10"
+        >
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-forest-900/85 border border-mist-200/10 rounded-2xl p-5">
+              <span class="font-mono text-sm font-bold text-amberbear-400">2006</span>
+              <h4 class="mt-1 font-serif text-lg font-bold text-mist-50">
+                Spirit Bear Conservancy
+              </h4>
+              <p class="mt-2 text-sm text-mist-200 leading-relaxed">
+                Following decades of campaigning by Coastal First Nations and conservationists, British Columbia
+                protected over 200,000 hectares across Princess Royal and Gribbell Islands.
+              </p>
+            </div>
+
+            <div class="bg-forest-900/85 border border-mist-200/10 rounded-2xl p-5">
+              <span class="font-mono text-sm font-bold text-amberbear-400">2016</span>
+              <h4 class="mt-1 font-serif text-lg font-bold text-mist-50">
+                Great Bear Rainforest Agreement
+              </h4>
+              <p class="mt-2 text-sm text-mist-200 leading-relaxed">
+                A historic government-to-government accord permanently protected 85% of the 6.4-million-hectare
+                rainforest from industrial logging under Ecosystem-Based Management.
+              </p>
+            </div>
+
+            <div class="bg-forest-900/85 border border-mist-200/10 rounded-2xl p-5">
+              <span class="font-mono text-sm font-bold text-amberbear-400">2017</span>
+              <h4 class="mt-1 font-serif text-lg font-bold text-mist-50">
+                Trophy Bear Hunt Ban
+              </h4>
+              <p class="mt-2 text-sm text-mist-200 leading-relaxed">
+                BC ended trophy hunting of grizzly bears province-wide and prohibited hunting of all black bears in
+                core Spirit Bear conservancies—protecting black-coated <code class="font-mono text-xs">Bb</code> carriers.
+              </p>
+            </div>
+
+            <div class="bg-forest-900/85 border border-mist-200/10 rounded-2xl p-5">
+              <span class="font-mono text-sm font-bold text-amberbear-400">2022 – Present</span>
+              <h4 class="mt-1 font-serif text-lg font-bold text-mist-50">
+                Git Disyaaw / Devel's Creek Expansion
+              </h4>
+              <p class="mt-2 text-sm text-mist-200 leading-relaxed">
+                The Gitga'at Nation and BC expanded protected Spirit Bear watersheds near Hartley Bay, pairing
+                Indigenous Guardian Watchmen patrols with non-invasive genomic monitoring.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-forest-950 border-t border-mist-200/10 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <p class="font-serif text-xl font-semibold text-mist-50">
+          Moskgm'ol • Ursus americanus kermodei
+        </p>
+        <p class="text-xs text-mist-400 mt-1">
+          Dedicated to the biodiversity of the Great Bear Rainforest and the enduring stewardship of the
+          Kitasoo/Xai'xais, Gitga'at, Heiltsuk, and Wuikinuxv Nations.
+        </p>
+      </div>
+
+      <a
+        href="#hero"
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest-800/80 hover:bg-forest-700 text-mist-200 hover:text-mist-50 text-xs font-semibold uppercase tracking-wider border border-mist-200/15 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400"
+      >
+        <span>Return to Canopy</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODULAR INTERACTIVE APPLICATION LOGIC                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // -----------------------------------------------------------------------
+      // 1. Mobile Navigation Drawer & Smooth Scroll Handling
+      // -----------------------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+          menuIconOpen.classList.toggle('hidden');
+          menuIconClose.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            menuIconOpen.classList.remove('hidden');
+            menuIconClose.classList.add('hidden');
+          });
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // 2. Subtle Parallax Scrolling & IntersectionObserver Fade-In Reveals
+      // -----------------------------------------------------------------------
+      const parallaxMountains = document.getElementById('parallax-mountains');
+      const parallaxMidTrees = document.getElementById('parallax-mid-trees');
+      let ticking = false;
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            window.requestAnimationFrame(() => {
+              const scrollY = window.scrollY;
+              if (scrollY < 900 && parallaxMountains && parallaxMidTrees) {
+                parallaxMountains.style.transform = `translate3d(0, ${scrollY * 0.14}px, 0)`;
+                parallaxMidTrees.style.transform = `translate3d(0, ${scrollY * 0.07}px, 0)`;
+              }
+              ticking = false;
+            });
+            ticking = true;
+          }
+        },
+        { passive: true }
+      );
+
+      const revealSections = document.querySelectorAll('.reveal-section');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      revealSections.forEach((sec) => observer.observe(sec));
+
+      // -----------------------------------------------------------------------
+      // 3. Interactive MC1R Genetics Simulator (Punnett Square & Cub Predictor)
+      // -----------------------------------------------------------------------
+      const geneticsState = {
+        parent1: 'Bb',
+        parent2: 'Bb',
+      };
+
+      const genotypeDescriptions = {
+        BB: 'Homozygous Black (Non-Carrier)',
+        Bb: 'Heterozygous Black (MC1R Carrier)',
+        bb: 'Homozygous White (Spirit Bear)',
+      };
+
+      function getBearCubSvg(genotype) {
+        const isWhite = genotype === 'bb';
+        const coatFill = isWhite ? '#F8FAFC' : '#18221D';
+        const innerEar = isWhite ? '#CBD5E1' : '#2E3D35';
+        const strokeColor = isWhite ? '#94A3B8' : '#475569';
+        const noseFill = '#0B0F0D';
+
+        return `
+          <svg viewBox="0 0 64 56" class="w-11 h-10 mx-auto" aria-hidden="true">
+            <circle cx="17" cy="16" r="7" fill="${coatFill}" stroke="${strokeColor}" stroke-width="1.5" />
+            <circle cx="17" cy="16" r="3.5" fill="${innerEar}" />
+            <circle cx="47" cy="16" r="7" fill="${coatFill}" stroke="${strokeColor}" stroke-width="1.5" />
+            <circle cx="47" cy="16" r="3.5" fill="${innerEar}" />
+            <ellipse cx="32" cy="31" rx="20" ry="17" fill="${coatFill}" stroke="${strokeColor}" stroke-width="1.5" />
+            <circle cx="25" cy="28" r="2.2" fill="${isWhite ? '#121714' : '#E2E8F0'}" />
+            <circle cx="39" cy="28" r="2.2" fill="${isWhite ? '#121714' : '#E2E8F0'}" />
+            <ellipse cx="32" cy="36" rx="6.5" ry="4.8" fill="${isWhite ? '#E2E8F0' : '#334155'}" />
+            <ellipse cx="32" cy="34.5" rx="3" ry="2" fill="${noseFill}" />
+          </svg>
+        `;
+      }
+
+      function normalizeGenotype(a1, a2) {
+        if (a1 === 'B' || a2 === 'B') {
+          return a1 === a2 ? 'BB' : 'Bb';
+        }
+        return 'bb';
+      }
+
+      function updateGeneticsUI() {
+        const p1Alleles = geneticsState.parent1.split('');
+        const p2Alleles = geneticsState.parent2.split('');
+
+        // Update Parent Button Styling
+        document.querySelectorAll('.genotype-btn').forEach((btn) => {
+          const p = btn.dataset.parent;
+          const g = btn.dataset.genotype;
+          const isSelected = (p === '1' && geneticsState.parent1 === g) || (p === '2' && geneticsState.parent2 === g);
+          btn.setAttribute('aria-pressed', String(isSelected));
+          if (isSelected) {
+            btn.className =
+              'genotype-btn py-2.5 px-2 rounded-xl text-center border border-amberbear-400 bg-amberbear-400/20 text-mist-50 shadow-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400';
+          } else {
+            btn.className =
+              'genotype-btn py-2.5 px-2 rounded-xl text-center border border-mist-200/15 bg-forest-950/60 text-mist-300 hover:border-mist-200/40 hover:text-mist-50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400';
+          }
+        });
+
+        // Update Allele Headers
+        document.getElementById('p1-allele-0').textContent = p1Alleles[0];
+        document.getElementById('p1-allele-1').textContent = p1Alleles[1];
+        document.getElementById('p2-allele-0').textContent = p2Alleles[0];
+        document.getElementById('p2-allele-1').textContent = p2Alleles[1];
+
+        // Compute 4 Punnett Offspring Combinations
+        const combinations = [
+          normalizeGenotype(p1Alleles[0], p2Alleles[0]),
+          normalizeGenotype(p1Alleles[1], p2Alleles[0]),
+          normalizeGenotype(p1Alleles[0], p2Alleles[1]),
+          normalizeGenotype(p1Alleles[1], p2Alleles[1]),
+        ];
+
+        let countWhite = 0;
+        let countCarrier = 0;
+        let countBlack = 0;
+
+        combinations.forEach((geno, index) => {
+          if (geno === 'bb') countWhite++;
+          else if (geno === 'Bb') countCarrier++;
+          else countBlack++;
+
+          const cell = document.getElementById(`punnett-cell-${index}`);
+          const isWhite = geno === 'bb';
+          const isCarrier = geno === 'Bb';
+
+          cell.className = isWhite
+            ? 'punnett-cell rounded-2xl p-3 sm:p-4 text-center border border-mist-50/70 bg-mist-50/15 transition-all duration-300'
+            : isCarrier
+            ? 'punnett-cell rounded-2xl p-3 sm:p-4 text-center border border-amberbear-400/40 bg-forest-800/70 transition-all duration-300'
+            : 'punnett-cell rounded-2xl p-3 sm:p-4 text-center border border-mist-200/15 bg-forest-950/80 transition-all duration-300';
+
+          cell.innerHTML = `
+            ${getBearCubSvg(geno)}
+            <span class="block font-mono text-base font-bold mt-1 ${isWhite ? 'text-mist-50' : 'text-mist-200'}">${geno}</span>
+            <span class="block text-[11px] ${
+              isWhite ? 'text-amberbear-400 font-semibold' : isCarrier ? 'text-mist-300' : 'text-mist-400'
+            }">
+              ${isWhite ? 'Spirit Bear' : isCarrier ? 'Black Carrier' : 'Black Bear'}
+            </span>
+          `;
+        });
+
+        const pctWhite = countWhite * 25;
+        const pctCarrier = countCarrier * 25;
+        const pctBlack = countBlack * 25;
+
+        document.getElementById('prob-white-text').textContent = `${pctWhite}%`;
+        document.getElementById('prob-white-bar').style.width = `${pctWhite}%`;
+
+        document.getElementById('prob-carrier-text').textContent = `${pctCarrier}%`;
+        document.getElementById('prob-carrier-bar').style.width = `${pctCarrier}%`;
+
+        document.getElementById('prob-black-text').textContent = `${pctBlack}%`;
+        document.getElementById('prob-black-bar').style.width = `${pctBlack}%`;
+
+        // Update Simulated 4-Cub Litter Visuals
+        const litterContainer = document.getElementById('cub-litter-visuals');
+        litterContainer.innerHTML = combinations
+          .map(
+            (geno, idx) => `
+            <div class="rounded-xl p-2 text-center border ${
+              geno === 'bb'
+                ? 'bg-mist-50/15 border-mist-50/60'
+                : 'bg-forest-950/70 border-mist-200/10'
+            }">
+              ${getBearCubSvg(geno)}
+              <span class="block text-[10px] font-mono mt-1 text-mist-300">Cub ${idx + 1}: ${geno}</span>
+            </div>
+          `
+          )
+          .join('');
+
+        // Update Narrative Summary
+        const titleEl = document.getElementById('pairing-summary-title');
+        const descEl = document.getElementById('pairing-summary-desc');
+        titleEl.textContent = `${genotypeDescriptions[geneticsState.parent1].split(' (')[0]} × ${
+          genotypeDescriptions[geneticsState.parent2].split(' (')[0]
+        } (${geneticsState.parent1} × ${geneticsState.parent2})`;
+
+        if (pctWhite === 100) {
+          descEl.textContent =
+            'When two white Spirit Bears mate, neither carries the dominant black allele—100% of their cubs inherit two recessive copies (bb) and express the creamy white coat.';
+        } else if (pctWhite === 50) {
+          descEl.textContent =
+            'A white Spirit Bear paired with a black-coated carrier yields a 50% probability of white cubs and 50% black-coated cubs that carry the recessive MC1R allele.';
+        } else if (pctWhite === 25) {
+          descEl.textContent =
+            'Even when both parents have black fur, carrying a single hidden recessive allele gives each cub a 25% chance of being born a white Spirit Bear—a common occurrence on Princess Royal Island.';
+        } else if (pctCarrier > 0) {
+          descEl.textContent =
+            'No cubs in this pairing will display white fur, but carriers preserve the recessive MC1R variant across generations in the rainforest gene pool.';
+        } else {
+          descEl.textContent =
+            'Neither parent carries the recessive A298V substitution on the MC1R gene; all offspring will have standard black coats.';
+        }
+      }
+
+      document.querySelectorAll('.genotype-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const parent = btn.dataset.parent;
+          const genotype = btn.dataset.genotype;
+          if (parent === '1') geneticsState.parent1 = genotype;
+          if (parent === '2') geneticsState.parent2 = genotype;
+          updateGeneticsUI();
+        });
+      });
+
+      updateGeneticsUI();
+
+      // -----------------------------------------------------------------------
+      // 4. Habitat & Range Explorer (Coastal BC Interactive Map)
+      // -----------------------------------------------------------------------
+      const regionData = {
+        'princess-royal': {
+          badge: 'Core Protected Conservancy',
+          coords: '52.9167° N, 128.8333° W',
+          title: 'Princess Royal Island',
+          nation: "Traditional Territory of the Kitasoo/Xai'xais & Gitga'at Nations",
+          description:
+            'Spanning 2,251 square kilometers of ancient western redcedar, Sitka spruce, and steep granite watersheds, Princess Royal Island holds the largest protected population of Kermode bears on Earth, anchored by the Spirit Bear Conservancy.',
+          density: '~10% – 12%',
+          densityNote: 'Of local black bear population',
+          salmon: 'Pink, Chum & Coho',
+          salmonSeason: 'Peak spawning: Aug – Nov',
+          stewardship:
+            "Kitasoo/Xai'xais Guardian Watchmen monitor spawning estuaries along Riordon and Canoona Creeks, enforcing strict bear-viewing protocols and gathering non-invasive hair-snag DNA samples.",
+        },
+        gribbell: {
+          badge: 'Genetic Epicenter',
+          coords: '53.4167° N, 129.0167° W',
+          title: 'Gribbell Island',
+          nation: "Traditional Territory of the Gitga'at First Nation",
+          description:
+            'Nestled between Princess Royal Island and the mainland fjords, Gribbell Island exhibits the highest known frequency of the white phenotype anywhere in the world—where up to 1 in 5 black bears carry two copies of the recessive MC1R allele.',
+          density: '~15% – 20%',
+          densityNote: 'Highest global concentration',
+          salmon: 'Pink & Chum Salmon',
+          salmonSeason: 'Peak spawning: Aug – Oct',
+          stewardship:
+            "Managed in partnership with the Gitga'at Nation (Hartley Bay), whose Guardians patrol remote salmon streams and spearheaded the 2022 Git Disyaaw / Devel's Creek conservancy expansion.",
+        },
+        klemtu: {
+          badge: 'Cultural Stewardship Hub',
+          coords: '52.5964° N, 128.5186° W',
+          title: "Klemtu & Kitasoo/Xai'xais Territory",
+          nation: "Heart of the Kitasoo/Xai'xais Nation (Swindle Island)",
+          description:
+            'Situated on the eastern shore of Swindle Island across Finlayson Channel, Klemtu serves as the research, cultural, and conservation hub for Spirit Bear protection and Indigenous-led marine and terrestrial spatial planning.',
+          density: '~8% – 10%',
+          densityNote: 'Across surrounding fjord islands',
+          salmon: 'Sockeye, Coho & Chum',
+          salmonSeason: 'Runs from July through November',
+          stewardship:
+            'Home to the Spirit Bear Research Foundation and Kitasoo/Xai’xais Stewardship Authority, blending traditional ecological knowledge with long-term acoustic and camera-trap wildlife monitoring.',
+        },
+        kitimat: {
+          badge: 'Mainland Fjord Corridor',
+          coords: '54.0523° N, 128.6537° W',
+          title: 'Kitimat & Douglas Channel',
+          nation: 'Traditional Territory of the Haisla Nation',
+          description:
+            'At the head of Douglas Channel, glaciated river valleys and estuarine sedge flats connect coastal island bear populations with mainland watersheds extending north toward Terrace and the Nass River valley.',
+          density: '~2% – 5%',
+          densityNote: 'Mainland coastal frequency',
+          salmon: 'Chinook, Coho & Pink',
+          salmonSeason: 'Spring Chinook & Autumn runs',
+          stewardship:
+            'Haisla Nation stewards and coastal conservation alliances safeguard estuarine salmon nurseries from industrial shipping wake and habitat fragmentation.',
+        },
+      };
+
+      function selectRegion(regionKey) {
+        const data = regionData[regionKey];
+        if (!data) return;
+
+        document.getElementById('region-badge').textContent = data.badge;
+        document.getElementById('region-coords').textContent = data.coords;
+        document.getElementById('region-title').textContent = data.title;
+        document.getElementById('region-nation').textContent = data.nation;
+        document.getElementById('region-description').textContent = data.description;
+        document.getElementById('region-density').textContent = data.density;
+        document.getElementById('region-density-note').textContent = data.densityNote;
+        document.getElementById('region-salmon').textContent = data.salmon;
+        document.getElementById('region-salmon-season').textContent = data.salmonSeason;
+        document.getElementById('region-stewardship').textContent = data.stewardship;
+
+        // Update Quick Tab Styling
+        document.querySelectorAll('.region-tab-btn').forEach((btn) => {
+          const isActive = btn.dataset.regionTab === regionKey;
+          btn.setAttribute('aria-selected', String(isActive));
+          btn.className = isActive
+            ? 'region-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-amberbear-400 text-forest-950 shadow transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400'
+            : 'region-tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-forest-900/90 text-mist-300 border border-mist-200/15 hover:text-mist-50 hover:border-mist-200/40 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400';
+        });
+
+        // Highlight Active SVG Map Pin
+        document.querySelectorAll('.map-hotspot').forEach((pin) => {
+          const isPinActive = pin.dataset.region === regionKey;
+          const mainCircle = pin.querySelectorAll('circle')[1];
+          if (mainCircle) {
+            mainCircle.setAttribute('fill', isPinActive ? '#E0B15E' : '#F8FAFC');
+            mainCircle.setAttribute('r', isPinActive ? '10' : '8');
+          }
+        });
+      }
+
+      document.querySelectorAll('.map-hotspot').forEach((hotspot) => {
+        hotspot.addEventListener('click', () => selectRegion(hotspot.dataset.region));
+        hotspot.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectRegion(hotspot.dataset.region);
+          }
+        });
+      });
+
+      document.querySelectorAll('.region-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => selectRegion(btn.dataset.regionTab));
+      });
+
+      selectRegion('princess-royal');
+
+      // -----------------------------------------------------------------------
+      // 5. White vs. Black Coat Advantage (Split-Screen Slider & Lighting Toggle)
+      // -----------------------------------------------------------------------
+      const camouflageRange = document.getElementById('camouflage-range');
+      const camouflageOverlay = document.getElementById('camouflage-overlay');
+      const camouflageDivider = document.getElementById('camouflage-divider');
+
+      if (camouflageRange && camouflageOverlay && camouflageDivider) {
+        camouflageRange.addEventListener('input', (e) => {
+          const val = Number(e.target.value);
+          camouflageOverlay.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+          camouflageDivider.style.left = `${val}%`;
+        });
+      }
+
+      const lightToggleBtns = document.querySelectorAll('.light-toggle-btn');
+      function setLightingCondition(mode) {
+        lightToggleBtns.forEach((btn) => {
+          const active = btn.dataset.light === mode;
+          btn.setAttribute('aria-pressed', String(active));
+          btn.className = active
+            ? 'light-toggle-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-amberbear-400 text-forest-950 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400'
+            : 'light-toggle-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-mist-300 hover:text-mist-50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400';
+        });
+
+        const whiteRate = document.getElementById('white-capture-rate');
+        const whiteBar = document.getElementById('white-capture-bar');
+        const blackRate = document.getElementById('black-capture-rate');
+        const blackBar = document.getElementById('black-capture-bar');
+        const insight = document.getElementById('foraging-insight-text');
+
+        if (mode === 'day') {
+          whiteRate.textContent = '+31% Capture Advantage';
+          whiteBar.style.width = '82%';
+          blackRate.textContent = 'Baseline Success';
+          blackBar.style.width = '58%';
+          insight.textContent =
+            "Under overcast coastal skies, white fur minimizes silhouette contrast against bright surface light, allowing Kermode bears to strike closer before triggering a salmon's flight reflex.";
+        } else {
+          whiteRate.textContent = 'Equal Capture Rate';
+          whiteBar.style.width = '64%';
+          blackRate.textContent = 'Equal Capture Rate';
+          blackBar.style.width = '64%';
+          insight.textContent =
+            'At dawn, dusk, or under dense canopy shade, sky brightness diminishes—equalizing hunting success between white and black bears and explaining why both morphs coexist stably.';
+        }
+      }
+
+      lightToggleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setLightingCondition(btn.dataset.light));
+      });
+
+      setLightingCondition('day');
+
+      // -----------------------------------------------------------------------
+      // 6. Conservation Status & Cultural Significance Tabs
+      // -----------------------------------------------------------------------
+      const pillarTabs = document.querySelectorAll('.pillar-tab-btn');
+      const pillarPanels = document.querySelectorAll('.pillar-panel');
+
+      function activatePillarTab(selectedTab) {
+        pillarTabs.forEach((tab) => {
+          const isSelected = tab === selectedTab;
+          tab.setAttribute('aria-selected', String(isSelected));
+          tab.className = isSelected
+            ? 'pillar-tab-btn px-5 py-3 rounded-2xl text-sm font-semibold bg-mist-50 text-forest-900 shadow-lg transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400'
+            : 'pillar-tab-btn px-5 py-3 rounded-2xl text-sm font-semibold bg-forest-800/60 text-mist-200 border border-mist-200/15 hover:bg-forest-800 hover:text-mist-50 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amberbear-400';
+        });
+
+        const targetId = selectedTab.getAttribute('aria-controls');
+        pillarPanels.forEach((panel) => {
+          if (panel.id === targetId) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      }
+
+      pillarTabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => activatePillarTab(tab));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            const next = pillarTabs[(idx + 1) % pillarTabs.length];
+            next.focus();
+            activatePillarTab(next);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const prev = pillarTabs[(idx - 1 + pillarTabs.length) % pillarTabs.length];
+            prev.focus();
+            activatePillarTab(prev);
+          }
+        });
+      });
+
+      activatePillarTab(pillarTabs[0]);
+    });
+  </script>
+</body>
+</html>
